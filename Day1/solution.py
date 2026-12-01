@@ -14,14 +14,27 @@ with open('data.txt','r') as file:
     freq[count].append(num)
 
   res, k = 1, 3
-  
-  for i in range(len(freq) - 1, -1, -1):
-    if k == 0:
-      break
 
-    for n in freq[i]:
-      res *= n
-      k -= 1
+  # PART I
+  # for i in range(len(freq) - 1, -1, -1):
+  #   if k == 0:
+  #     break
+
+  #   for n in freq[i]:
+  #     res *= n
+  #     k -= 1
+  #     if k == 0:
+  #       print(res)
+  #       break
+
+  # PART II
+  for i in range(len(freq)):
       if k == 0:
-        print(res)
         break
+  
+      for n in freq[i]:
+        res *= n
+        k -= 1
+        if k == 0:
+          print(res)
+          break
