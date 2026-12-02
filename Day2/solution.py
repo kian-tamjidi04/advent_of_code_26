@@ -15,13 +15,9 @@ with open('data.txt','r') as file:
   startLetter = "r"
   res = 0
 
-  for nextLetter in sequence:
-    if startLetter == nextLetter:
-      res += 6
-      continue
-    else:
-      res += (numMap[nextLetter] - numMap[startLetter]) % 6
-      startLetter = nextLetter
+  for nextLetter in sequence:    
+    res += (numMap[nextLetter] - numMap[startLetter] - 1) % 6 + 1
+    startLetter = nextLetter
 
   print(res)
   
